@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Escala Braden Q</title>
+    <style>
+        :root {
+            --primary: #00796b; /* Verde Azulado (Teal) para diferenciar de Humpty */
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --success: #28a745;
+            --light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            background-color: var(--light);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #004d40;
+        }
+
+        #resultado {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .risk-high {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .risk-mod {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .risk-low {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .score-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Escala Braden Q 🛡️</h1>
+    <p class="subtitle">Evaluación de Riesgo de Úlceras por Presión (Pediatría)</p>
+    
+    <form id="bradenForm">
+        
+        <div class="form-group">
+            <label>1. Movilidad</label>
+            <select id="movilidad">
+                <option value="1">1. Completamente inmóvil</option>
+                <option value="2">2. Muy limitada</option>
+                <option value="3">3. Ligeramente limitada</option>
+                <option value="4">4. Sin limitaciones</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>2. Actividad</label>
+            <select id="actividad">
+                <option value="1">1. Encamado</option>
+                <option value="2">2. En silla</option>
+                <option value="3">3. Deambula ocasionalmente</option>
+                <option value="4">4. Deambula frecuentemente</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>3. Percepción Sensorial</label>
+            <select id="sensorial">
+                <option value="1">1. Completamente limitada</option>
+                <option value="2">2. Muy limitada</option>
+                <option value="3">3. Ligeramente limitada</option>
+                <option value="4">4. Sin alteraciones</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>4. Humedad</label>
+            <select id="humedad">
+                <option value="1">1. Constantemente húmeda</option>
+                <option value="2">2. Húmeda con frecuencia</option>
+                <option value="3">3. Ocasionalmente húmeda</option>
+                <option value="4">4. Raramente húmeda</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>5. Fricción y Cizallamiento</label>
+            <select id="friccion">
+                <option value="1">1. Problema importante</option>
+                <option value="2">2. Problema potencial</option>
+                <option value="3">3. Sin problema aparente</option>
+                <option value="4">4. No aplica (se mueve solo)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>6. Nutrición</label>
+            <select id="nutricion">
+                <option value="1">1. Muy pobre</option>
+                <option value="2">2. Inadecuada</option>
+                <option value="3">3. Adecuada</option>
+                <option value="4">4. Excelente</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>7. Perfusión Tisular y Oxigenación</label>
+            <select id="perfusion">
+                <option value="1">1. Extremadamente comprometida</option>
+                <option value="2">2. Comprometida</option>
+                <option value="3">3. Adecuada</option>
+                <option value="4">4. Excelente</option>
+            </select>
+        </div>
+
+        <button type="button" onclick="calcularBradenQ()">Calcular Riesgo</button>
+    </form>
+
+    <div id="resultado">
+        <span class="score-display" id="puntajeTotal">0</span>
+        <h3 id="textoRiesgo"></h3>
+        <p id="accionRecomendada" style="font-weight: 500;"></p>
+    </div>
+</div>
+
+<script>
+    function calcularBradenQ() {
+        // Obtener valores
+        let p1 = parseInt(document.getElementById('movilidad').value);
+        let p2 = parseInt(document.getElementById('actividad').value);
+        let p3 = parseInt(document.getElementById('sensorial').value);
+        let p4 = parseInt(document.getElementById('humedad').value);
+        let p5 = parseInt(document.getElementById('friccion').value);
+        let p6 = parseInt(document.getElementById('nutricion').value);
+        let p7 = parseInt(document.getElementById('perfusion').value);
+
+        let total = p1 + p2 + p3 + p4 + p5 + p6 + p7;
+
+        let resultadoDiv = document.getElementById('resultado');
+        let puntajeSpan = document.getElementById('puntajeTotal');
+        let textoH3 = document.getElementById('textoRiesgo');
+        let accionP = document.getElementById('accionRecomendada');
+
+        resultadoDiv.style.display = 'block';
+        puntajeSpan.innerText = total + " pts";
+
+        // Limpiar clases
+        resultadoDiv.classList.remove('risk-high', 'risk-mod', 'risk-low');
+
+        // Lógica Inversa: Menos puntos = Más riesgo
+        if (total <= 16) {
+            // ALTO RIESGO
+            resultadoDiv.classList.add('risk-high');
+            textoH3.innerText = "⚠️ ALTO RIESGO";
+            accionP.innerHTML = "• Cambios posturales cada 2h.<br>• Usar colchón de aire/presión alterna.<br>• Protección estricta de prominencias óseas.<br>• Control nutricional.";
+        } else if (total >= 17 && total <= 22) {
+            // RIESGO MODERADO
+            resultadoDiv.classList.add('risk-mod');
+            textoH3.innerText = "⚠️ RIESGO MODERADO";
+            accionP.innerHTML = "• Cambios posturales cada 4h.<br>• Hidratación de piel.<br>• Controlar humedad.<br>• Fomentar movilización.";
+        } else {
+            // BAJO RIESGO
+            resultadoDiv.classList.add('risk-low');
+            textoH3.innerText = "✅ BAJO RIESGO";
+            accionP.innerHTML = "• Cuidados de enfermería estándar.<br>• Reevaluar si cambia la condición clínica.";
+        }
+
+        resultadoDiv.scrollIntoView({behavior: "smooth"});
+    }
+</script>
+
+</body>
+</html>
